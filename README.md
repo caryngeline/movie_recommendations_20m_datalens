@@ -1,61 +1,50 @@
-# movie_reco
+# MovieLens 20M Analysis with Dagster, Python, and DuckDB
 
-## Getting started
+## 📖 Overview
+This project demonstrates how to build a modern data pipeline using **Dagster**, **Python**, and **DuckDB** to analyze the MovieLens 20M dataset [(grouplens.org in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fgrouplens.org%2Fdatasets%2Fmovielens%2F20m%2F").  
+The pipeline ingests, transforms, and visualizes movie ratings data to answer key analytical questions about movies, genres, and rating trends.
 
-### Installing dependencies
+## 🎯 Objectives
+We explore several questions with regards to movies and genres.
 
-**Option 1: uv**
+## 🛠️ Tech Stack
+- **Dagster**: Orchestration and pipeline management  
+- **Python**: Data processing and analysis  
+- **DuckDB**: In-process OLAP database for fast analytical queries  
+- **Pandas**: Data wrangling and transformations  
+- **Matplotlib / Plotly**: Visualization of results  
 
-Ensure [`uv`](https://docs.astral.sh/uv/) is installed following their [official documentation](https://docs.astral.sh/uv/getting-started/installation/).
-
-Create a virtual environment, and install the required dependencies using _sync_:
-
-```bash
-uv sync
+## 📂 Project Structure
+```
+├── README.md                    # Project documentation
+├── src/movie_reco/              # Dagster pipeline definitions
+│   ├── defs
+│       ├── assets.py            
+│           ├── constants.py     
+│           ├── metric.py        # Python metric computation
+│           ├── movies.py        # Python transformation
+│           ├── staging.py       # Python extraction from kaggle
+│       ├── jobs.py              # Dagster jobs
+│       ├── resources.py         # Dagster resources
+│       ├── schedules.py         # Dagster schedules
+│       └── __init__.py
+│   ├── definitions.py
+├── data/                    
+│   ├── staging                  # Raw MovieLens dataset (not included in repo)
+│   ├── output                   # Generated plots and charts
 ```
 
-Then, activate the virtual environment:
+## 📊 Example Graphs
+The pipeline produces the following visualizations:
 
-| OS | Command |
-| --- | --- |
-| MacOS | ```source .venv/bin/activate``` |
-| Windows | ```.venv\Scripts\activate``` |
+- **Top Rated Movies**: Bar chart of movies with highest average ratings (≥100 ratings).  
+- **Most Popular Movies**: Bar chart of movies with the most ratings.  
+- **Hidden Gems**: Scatter plot showing average rating vs. number of ratings.
 
-**Option 2: pip**
+![Movies](data/output/movie_metric.png)
+ 
+- **Genre Popularity**: Bar chart of rating counts per genre.  
+- **Genre Quality**: Bar chart of average ratings per genre.  
+- **Time Trends**: Line chart showing average ratings by genre over time.
 
-Install the python dependencies with [pip](https://pypi.org/project/pip/):
-
-```bash
-python3 -m venv .venv
-```
-
-Then activate the virtual environment:
-
-| OS | Command |
-| --- | --- |
-| MacOS | ```source .venv/bin/activate``` |
-| Windows | ```.venv\Scripts\activate``` |
-
-Install the required dependencies:
-
-```bash
-pip install -e ".[dev]"
-```
-
-### Running Dagster
-
-Start the Dagster UI web server:
-
-```bash
-dg dev
-```
-
-Open http://localhost:3000 in your browser to see the project.
-
-## Learn more
-
-To learn more about this template and Dagster in general:
-
-- [Dagster Documentation](https://docs.dagster.io/)
-- [Dagster University](https://courses.dagster.io/)
-- [Dagster Slack Community](https://dagster.io/slack)
+![Genres](data/output/genre_metric.png)
